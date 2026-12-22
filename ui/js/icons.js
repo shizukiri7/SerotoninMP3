@@ -1,0 +1,57 @@
+/* Набор иконок (24×24). f — залитые, остальные — линейные */
+const ICON_PATHS = {
+  play: ['f', '<path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.3-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/>'],
+  pause: ['f', '<rect x="6" y="4.5" width="4.2" height="15" rx="1.6"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6"/>'],
+  next: ['f', '<path d="M5.5 6.3v11.4a.9.9 0 0 0 1.4.74l8.1-5.7a.9.9 0 0 0 0-1.48L6.9 5.56a.9.9 0 0 0-1.4.74z"/><rect x="16.6" y="5" width="2.8" height="14" rx="1.4"/>'],
+  prev: ['f', '<path d="M18.5 6.3v11.4a.9.9 0 0 1-1.4.74l-8.1-5.7a.9.9 0 0 1 0-1.48l8.1-5.7a.9.9 0 0 1 1.4.74z"/><rect x="4.6" y="5" width="2.8" height="14" rx="1.4"/>'],
+  shuffle: ['s', '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>'],
+  repeat: ['s', '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'],
+  repeat1: ['s', '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/>'],
+  heart: ['s', '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'],
+  plus: ['s', '<path d="M12 5v14M5 12h14"/>'],
+  folder: ['s', '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'],
+  library: ['s', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],
+  playlist: ['s', '<path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/>'],
+  search: ['s', '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'],
+  vol: ['s', '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'],
+  vollow: ['s', '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>'],
+  mute: ['s', '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>'],
+  eq: ['s', '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'],
+  moon: ['s', '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'],
+  queue: ['s', '<path d="M3 6h18M3 12h18M3 18h12"/>'],
+  close: ['s', '<path d="M18 6 6 18M6 6l12 12"/>'],
+  min: ['s', '<path d="M5 12h14"/>'],
+  max: ['s', '<rect x="5" y="5" width="14" height="14" rx="3"/>'],
+  mini: ['s', '<rect x="2" y="4" width="20" height="16" rx="3"/><rect x="12" y="11" width="8" height="6" rx="1.5"/>'],
+  expand: ['s', '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'],
+  stats: ['s', '<path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/>'],
+  settings: ['s', '<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>'],
+  trash: ['s', '<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>'],
+  refresh: ['s', '<path d="M21 12a9 9 0 0 0-15.5-6.3L3 8M3 3v5h5M3 12a9 9 0 0 0 15.5 6.3L21 16M21 21v-5h-5"/>'],
+  link: ['s', '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'],
+  music: ['s', '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
+  import: ['s', '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'],
+  spark: ['s', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'],
+  edit: ['s', '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'],
+  playnext: ['s', '<path d="M4 5l8 7-8 7z"/><path d="M16 5v14M21 5v14"/>'],
+  addq: ['s', '<path d="M3 6h14M3 12h14M3 18h8M18 15v6M15 18h6"/>'],
+  check: ['s', '<path d="M20 6 9 17l-5-5"/>'],
+  chev: ['s', '<path d="m9 6 6 6-6 6"/>'],
+  snow: ['s', '<path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2M4.2 9.6l2.7.4-.6 2.7M19.8 14.4l-2.7-.4.6-2.7M19.8 9.6l-2.7.4.6 2.7M4.2 14.4l2.7-.4-.6-2.7"/>'],
+  dups: ['s', '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/>'],
+  speed: ['s', '<path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/>'],
+  tag: ['s', '<path d="M12 2H4v8l10 10a2 2 0 0 0 2.8 0l3.2-3.2a2 2 0 0 0 0-2.8Z"/><circle cx="8" cy="8" r="1.4"/>'],
+  up: ['s', '<path d="m6 15 6-6 6 6"/>'],
+  down: ['s', '<path d="m6 9 6 6 6-6"/>'],
+  move: ['s', '<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>'],
+  copy: ['s', '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'],
+  image: ['s', '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'],
+  disc: ['s', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>'],
+};
+
+function ic(name, extra = '') {
+  const d = ICON_PATHS[name];
+  if (!d) return '';
+  const filled = d[0] === 'f';
+  return `<svg viewBox="0 0 24 24" ${filled ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} ${extra}>${d[1]}</svg>`;
+}

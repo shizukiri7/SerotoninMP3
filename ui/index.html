@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SerotoninMP3</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-ice">
+
+<!-- Фильтр хроматической аберрации (расщепление каналов) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ca" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feOffset in="r" dx="-2" dy="0" result="r2"/>
+      <feOffset in="b" dx="2" dy="0" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b2" mode="screen"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><canvas id="frost"></canvas></div>
+
+<div id="app">
+
+  <!-- Верхняя строка окна -->
+  <header id="titlebar" data-tauri-drag-region>
+    <div class="tb-brand" data-tauri-drag-region>
+      <span class="brand-gem" data-ic="snow"></span><b class="ca-text">SerotoninMP3</b><span class="ver">v1.2</span>
+    </div>
+    <div class="tb-title" data-tauri-drag-region><span id="viewTitle">Библиотека</span><span id="viewEyebrow" hidden></span></div>
+    <div class="tb-right">
+      <button class="drop upd" id="btnUpdate" hidden></button>
+      <label class="search glass-pill"><span id="icSearch"></span><input id="searchInput" type="text" placeholder="Поиск треков" spellcheck="false"></label>
+      <button class="drop sec" id="btnAdd"></button>
+      <span class="tb-sep"></span>
+      <button class="tb-btn" id="btnMini" title="Мини-режим"></button>
+      <button class="tb-btn" id="btnMin" title="Свернуть"></button>
+      <button class="tb-btn" id="btnMax" title="Развернуть"></button>
+      <button class="tb-btn tb-close" id="btnClose" title="Закрыть"></button>
+    </div>
+  </header>
+
+  <!-- Левая рейка с иконками -->
+  <nav id="rail">
+    <div class="rail-group">
+      <button class="rail-btn" data-rail="lib" title="Библиотека" data-ic="library"></button>
+      <button class="rail-btn" id="railSearch" title="Поиск (Ctrl+F)" data-ic="search"></button>
+      <button class="rail-btn" data-view="fav" title="Избранное" data-ic="heart"></button>
+      <button class="rail-btn" data-view="stats" title="Статистика" data-ic="stats"></button>
+      <button class="rail-btn" data-view="smart" title="Умные списки" data-ic="spark"></button>
+      <button class="rail-btn" data-view="dups" title="Дубликаты" data-ic="dups"></button>
+    </div>
+    <div class="rail-group">
+      <button class="rail-btn" id="railMini" title="Мини-режим" data-ic="mini"></button>
+      <button class="rail-btn" data-view="settings" title="Настройки" data-ic="settings"></button>
+      <i class="rail-avatar"></i>
+    </div>
+  </nav>
+
+  <!-- Большая стеклянная рамка -->
+  <div id="frame">
+    <aside id="sidebar" class="pane">
+      <div class="side-scroll">
+        <div class="nav-title">Треки</div>
+        <button class="nav-card" data-view="fav">
+          <span class="tile" data-ic="heart"></span>
+          <span class="ni-body"><span class="ni-name">Любимые треки</span><span class="ni-sub">Все сохранённые</span></span>
+          <span class="count" id="cntFav">0</span>
+        </button>
+        <button class="nav-card" data-view="all">
+          <span class="tile" data-ic="library"></span>
+          <span class="ni-body"><span class="ni-name">Все треки</span><span class="ni-sub">Вся ваша музыка</span></span>
+          <span class="count" id="cntAll">0</span>
+        </button>
+
+        <div class="nav-title row">Мои папки <span class="mini-actions"><button class="icon-btn" id="btnAddFolder" title="Подключить папку"></button></span></div>
+        <div id="folderList" class="nav-list"></div>
+
+        <div class="nav-title row">Мои плейлисты <span class="mini-actions"><button class="icon-btn" id="btnImportFolder" title="Импортировать папку"></button><button class="icon-btn" id="btnAddPlaylist" title="Новый плейлист"></button></span></div>
+        <div id="playlistList" class="nav-list"></div>
+      </div>
+
+      <div class="side-bottom">
+        <label class="switch-row"><span>Автопереход</span><span class="switch"><input type="checkbox" id="swAuto"><i></i></span></label>
+        <div class="local-card">
+          <div class="lc-top"><i class="dot"></i><b>Локальный режим</b></div>
+          <div class="lc-time"><span id="totalListened">0 мин</span><small>прослушано</small></div>
+          <div class="lc-ctx" id="lcCtx" hidden>
+            <div class="lc-name" id="ctxName"></div>
+            <div class="lc-time"><span id="ctxListened">0 мин</span><small>прослушано</small></div>
+            <div class="lc-time"><span id="ctxTotal">0 мин</span><small>всего в списке</small></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main" class="pane"><section id="view"></section></main>
+
+    <aside id="queuePanel" class="pane">
+      <div class="q-head">
+        <h3>Очередь</h3>
+        <div class="q-actions">
+          <button class="icon-btn" id="btnClearQueue" title="Очистить очередь"></button>
+          <button class="icon-btn" id="btnHideQueue" title="Скрыть очередь"></button>
+        </div>
+      </div>
+      <div id="queueBody"></div>
+    </aside>
+  </div>
+
+  <!-- Плеер -->
+  <footer id="player" class="slab">
+    <div class="pl-track">
+      <div class="pl-cover" id="plCover"></div>
+      <div class="pl-meta"><b id="plTitle">Ничего не играет</b><span id="plArtist">Выберите трек</span></div>
+      <button class="heart" id="plHeart" title="В избранное"></button>
+    </div>
+
+    <div class="pl-center">
+      <div class="pl-controls">
+        <button class="drop round sm ghost" id="btnShuffle" title="Перемешать"></button>
+        <button class="drop round md ghost" id="btnPrev" title="Предыдущий"></button>
+        <button class="drop round lg primary" id="btnPlay" title="Играть / пауза"></button>
+        <button class="drop round md ghost" id="btnNext" title="Следующий"></button>
+        <button class="drop round sm ghost" id="btnRepeat" title="Повтор"></button>
+      </div>
+      <div class="pl-vol">
+        <button class="vol-ic" id="btnMute" title="Звук"></button>
+        <div class="slider vol" id="vol"><div class="track"><div class="fill"></div></div><div class="thumb"></div></div>
+      </div>
+    </div>
+
+    <div class="pl-right">
+      <button class="drop round sm ghost" id="btnSleep" title="Таймер сна"></button>
+      <button class="drop round sm ghost" id="btnEq" title="Эквалайзер"></button>
+      <button class="drop round sm ghost" id="btnSpeed" title="Скорость воспроизведения"></button>
+      <button class="drop round sm ghost" id="btnQueue" title="Очередь"></button>
+      <span class="pill" id="tCur">0:00</span><span class="sep">/</span><span class="pill" id="tDur">0:00</span>
+    </div>
+
+    <div class="slider seek" id="seek"><div class="track"><div class="fill"></div></div><div class="thumb"></div></div>
+  </footer>
+
+  <!-- Мини-режим -->
+  <div id="mini" data-tauri-drag-region>
+    <div class="mini-cover" id="miniCover"></div>
+    <div class="mini-main">
+      <div class="mini-meta" data-tauri-drag-region><b id="miniTitle">Ничего не играет</b><span id="miniArtist"></span></div>
+      <div class="mini-ctl">
+        <button class="drop round sm ghost" id="mPrev"></button>
+        <button class="drop round md primary" id="mPlay"></button>
+        <button class="drop round sm ghost" id="mNext"></button>
+        <div class="slider seek" id="miniSeek"><div class="track"><div class="fill"></div></div><div class="thumb"></div></div>
+        <button class="drop round sm ghost" id="mExpand" title="Развернуть"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dropOverlay"><div><div class="do-gem"></div><b>Отпустите, чтобы добавить</b><span>Файлы или целые папки</span></div></div>
+</div>
+
+<div id="layer"></div>
+<div id="toasts"></div>
+
+<script src="js/util.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/ice.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
