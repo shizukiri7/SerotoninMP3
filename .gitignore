@@ -3,3 +3,9 @@ src-tauri/gen/
 updater.key
 updater.pass
 release/
+README2.md
+UPDATES.md
+updates-setup.bat
+make-release-files.ps1
+configure-updates.ps1
+build-release.bat
